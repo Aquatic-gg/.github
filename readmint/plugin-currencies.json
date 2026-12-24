@@ -1,0 +1,81 @@
+{
+ "$schema": "https://raw.githubusercontent.com/MrLarkyy/Readmint/main/packages/format/schema/design-v0.schema.json",
+ "version": 0,
+ "title": "Currencies",
+ "canvas": {
+  "width": 840,
+  "height": 132,
+  "background": "#0a2440"
+ },
+ "assets": {
+  "fonts": {
+   "monocraft": {
+    "family": "Monocraft",
+    "src": "fonts/monocraft-400.woff2",
+    "weight": 400,
+    "licence": {
+     "embedding": "allowed",
+     "name": "OFL-1.1"
+    },
+    "drawAs": "paths"
+   },
+   "inter": {
+    "family": "Inter",
+    "src": "fonts/Inter-Regular.ttf",
+    "weight": 400,
+    "licence": {
+     "embedding": "allowed",
+     "name": "OFL-1.1"
+    }
+   }
+  },
+  "images": {
+   "currencies": {
+    "src": "images/currencies.png"
+   }
+  }
+ },
+ "layers": [
+  {
+   "type": "image",
+   "asset": "currencies",
+   "x": 40,
+   "y": 18,
+   "width": 96,
+   "height": 96,
+   "alt": ""
+  },
+  {
+   "type": "text",
+   "x": 164,
+   "y": 34.5,
+   "content": "Currencies",
+   "font": "monocraft",
+   "fontSize": 27,
+   "lineHeight": 1.18519,
+   "fill": "#ffffff"
+  },
+  {
+   "type": "text",
+   "x": 164,
+   "y": 73,
+   "content": "Virtual and physical money",
+   "font": "inter",
+   "fontSize": 16,
+   "lineHeight": 1.5,
+   "fill": "#d6e4f0"
+  },
+  {
+   "type": "text",
+   "x": 0,
+   "y": 56,
+   "content": "docs.aquatic.gg/plugins/currencies",
+   "font": "inter",
+   "fontSize": 13,
+   "lineHeight": 1.53846,
+   "fill": "#a9bdd0",
+   "width": 800,
+   "align": "end"
+  }
+ ]
+}

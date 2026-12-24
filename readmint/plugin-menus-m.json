@@ -1,0 +1,79 @@
+{
+ "$schema": "https://raw.githubusercontent.com/MrLarkyy/Readmint/main/packages/format/schema/design-v0.schema.json",
+ "version": 0,
+ "title": "Menus",
+ "canvas": {
+  "width": 320,
+  "height": 96,
+  "background": "#0a2440"
+ },
+ "assets": {
+  "fonts": {
+   "monocraft": {
+    "family": "Monocraft",
+    "src": "fonts/monocraft-400.woff2",
+    "weight": 400,
+    "licence": {
+     "embedding": "allowed",
+     "name": "OFL-1.1"
+    },
+    "drawAs": "paths"
+   },
+   "inter": {
+    "family": "Inter",
+    "src": "fonts/Inter-Regular.ttf",
+    "weight": 400,
+    "licence": {
+     "embedding": "allowed",
+     "name": "OFL-1.1"
+    }
+   }
+  },
+  "images": {
+   "menus": {
+    "src": "images/menus.png"
+   }
+  }
+ },
+ "layers": [
+  {
+   "type": "image",
+   "asset": "menus",
+   "x": 20,
+   "y": 16,
+   "width": 64,
+   "height": 64,
+   "alt": ""
+  },
+  {
+   "type": "text",
+   "x": 100,
+   "y": 16.0,
+   "content": "Menus",
+   "font": "monocraft",
+   "fontSize": 18,
+   "lineHeight": 1.33333,
+   "fill": "#ffffff"
+  },
+  {
+   "type": "text",
+   "x": 100,
+   "y": 42.5,
+   "content": "Packet menus players build",
+   "font": "inter",
+   "fontSize": 13,
+   "lineHeight": 1.46154,
+   "fill": "#d6e4f0"
+  },
+  {
+   "type": "text",
+   "x": 100,
+   "y": 61.5,
+   "content": "themselves",
+   "font": "inter",
+   "fontSize": 13,
+   "lineHeight": 1.46154,
+   "fill": "#d6e4f0"
+  }
+ ]
+}

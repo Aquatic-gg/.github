@@ -1,0 +1,280 @@
+{
+ "$schema": "https://raw.githubusercontent.com/MrLarkyy/Readmint/main/packages/format/schema/design-v0.schema.json",
+ "version": 0,
+ "title": "Worked with",
+ "canvas": {
+  "width": 320,
+  "height": 887,
+  "background": "#0d2238"
+ },
+ "assets": {
+  "fonts": {
+   "monocraft": {
+    "family": "Monocraft",
+    "src": "fonts/monocraft-400.woff2",
+    "weight": 400,
+    "licence": {
+     "embedding": "allowed",
+     "name": "OFL-1.1"
+    },
+    "drawAs": "paths"
+   },
+   "inter": {
+    "family": "Inter",
+    "src": "fonts/Inter-Regular.ttf",
+    "weight": 400,
+    "licence": {
+     "embedding": "allowed",
+     "name": "OFL-1.1"
+    }
+   }
+  },
+  "images": {
+   "cobblemonislands": {
+    "src": "images/cobblemonislands.webp"
+   },
+   "diamondxr": {
+    "src": "images/diamondxr.webp"
+   },
+   "hoplite": {
+    "src": "images/hoplite.webp"
+   },
+   "minebox": {
+    "src": "images/minebox.webp"
+   },
+   "mineclub": {
+    "src": "images/mineclub.webp"
+   },
+   "mrbeast": {
+    "src": "images/mrbeast.webp"
+   },
+   "speedsilver": {
+    "src": "images/speedsilver.webp"
+   }
+  }
+ },
+ "layers": [
+  {
+   "type": "text",
+   "x": 20,
+   "y": 56.0,
+   "content": "Worked with",
+   "font": "monocraft",
+   "fontSize": 36,
+   "lineHeight": 1.16667,
+   "fill": "#ffffff"
+  },
+  {
+   "type": "text",
+   "x": 20,
+   "y": 108,
+   "content": "Servers and creators we built for.",
+   "font": "inter",
+   "fontSize": 15,
+   "lineHeight": 1.53333,
+   "fill": "#e8f1f8"
+  },
+  {
+   "type": "text",
+   "x": 20,
+   "y": 162.778,
+   "content": "Servers",
+   "font": "monocraft",
+   "fontSize": 16,
+   "lineHeight": 1.5,
+   "fill": "#7fdffe"
+  },
+  {
+   "type": "text",
+   "x": 20,
+   "y": 550.778,
+   "content": "Creators",
+   "font": "monocraft",
+   "fontSize": 16,
+   "lineHeight": 1.5,
+   "fill": "#7fdffe"
+  },
+  {
+   "type": "path",
+   "x": 0,
+   "y": 0,
+   "d": "M22 203h60v2h2v60h-2v2h-60v-2h-2v-60h2Z",
+   "fill": "#2a4a6b"
+  },
+  {
+   "type": "image",
+   "asset": "cobblemonislands",
+   "x": 22,
+   "y": 205,
+   "width": 60,
+   "height": 60,
+   "alt": ""
+  },
+  {
+   "type": "text",
+   "x": 98,
+   "y": 223.778,
+   "content": "Cobblemon Islands",
+   "font": "monocraft",
+   "fontSize": 16,
+   "lineHeight": 1.375,
+   "fill": "#ffffff"
+  },
+  {
+   "type": "path",
+   "x": 0,
+   "y": 0,
+   "d": "M22 287h60v2h2v60h-2v2h-60v-2h-2v-60h2Z",
+   "fill": "#2a4a6b"
+  },
+  {
+   "type": "image",
+   "asset": "hoplite",
+   "x": 22,
+   "y": 289,
+   "width": 60,
+   "height": 60,
+   "alt": ""
+  },
+  {
+   "type": "text",
+   "x": 98,
+   "y": 307.778,
+   "content": "Hoplite",
+   "font": "monocraft",
+   "fontSize": 16,
+   "lineHeight": 1.375,
+   "fill": "#ffffff"
+  },
+  {
+   "type": "path",
+   "x": 0,
+   "y": 0,
+   "d": "M22 371h60v2h2v60h-2v2h-60v-2h-2v-60h2Z",
+   "fill": "#2a4a6b"
+  },
+  {
+   "type": "image",
+   "asset": "minebox",
+   "x": 22,
+   "y": 373,
+   "width": 60,
+   "height": 60,
+   "alt": ""
+  },
+  {
+   "type": "text",
+   "x": 98,
+   "y": 391.778,
+   "content": "Minebox",
+   "font": "monocraft",
+   "fontSize": 16,
+   "lineHeight": 1.375,
+   "fill": "#ffffff"
+  },
+  {
+   "type": "path",
+   "x": 0,
+   "y": 0,
+   "d": "M22 455h60v2h2v60h-2v2h-60v-2h-2v-60h2Z",
+   "fill": "#2a4a6b"
+  },
+  {
+   "type": "image",
+   "asset": "mineclub",
+   "x": 22,
+   "y": 457,
+   "width": 60,
+   "height": 60,
+   "alt": ""
+  },
+  {
+   "type": "text",
+   "x": 98,
+   "y": 475.778,
+   "content": "Mineclub",
+   "font": "monocraft",
+   "fontSize": 16,
+   "lineHeight": 1.375,
+   "fill": "#ffffff"
+  },
+  {
+   "type": "path",
+   "x": 0,
+   "y": 0,
+   "d": "M22 591h60v2h2v60h-2v2h-60v-2h-2v-60h2Z",
+   "fill": "#2a4a6b"
+  },
+  {
+   "type": "image",
+   "asset": "speedsilver",
+   "x": 22,
+   "y": 593,
+   "width": 60,
+   "height": 60,
+   "alt": ""
+  },
+  {
+   "type": "text",
+   "x": 98,
+   "y": 611.778,
+   "content": "SpeedSilver",
+   "font": "monocraft",
+   "fontSize": 16,
+   "lineHeight": 1.375,
+   "fill": "#ffffff"
+  },
+  {
+   "type": "path",
+   "x": 0,
+   "y": 0,
+   "d": "M22 675h60v2h2v60h-2v2h-60v-2h-2v-60h2Z",
+   "fill": "#2a4a6b"
+  },
+  {
+   "type": "image",
+   "asset": "mrbeast",
+   "x": 22,
+   "y": 677,
+   "width": 60,
+   "height": 60,
+   "alt": ""
+  },
+  {
+   "type": "text",
+   "x": 98,
+   "y": 695.778,
+   "content": "MrBeast Gaming",
+   "font": "monocraft",
+   "fontSize": 16,
+   "lineHeight": 1.375,
+   "fill": "#ffffff"
+  },
+  {
+   "type": "path",
+   "x": 0,
+   "y": 0,
+   "d": "M22 759h60v2h2v60h-2v2h-60v-2h-2v-60h2Z",
+   "fill": "#2a4a6b"
+  },
+  {
+   "type": "image",
+   "asset": "diamondxr",
+   "x": 22,
+   "y": 761,
+   "width": 60,
+   "height": 60,
+   "alt": ""
+  },
+  {
+   "type": "text",
+   "x": 98,
+   "y": 779.778,
+   "content": "Diamondxr",
+   "font": "monocraft",
+   "fontSize": 16,
+   "lineHeight": 1.375,
+   "fill": "#ffffff"
+  }
+ ]
+}

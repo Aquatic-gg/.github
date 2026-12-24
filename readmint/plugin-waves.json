@@ -1,0 +1,124 @@
+{
+ "$schema": "https://raw.githubusercontent.com/MrLarkyy/Readmint/main/packages/format/schema/design-v0.schema.json",
+ "version": 0,
+ "title": "Waves",
+ "canvas": {
+  "width": 840,
+  "height": 238,
+  "background": "#0a2440"
+ },
+ "assets": {
+  "fonts": {
+   "monocraft": {
+    "family": "Monocraft",
+    "src": "fonts/monocraft-400.woff2",
+    "weight": 400,
+    "licence": {
+     "embedding": "allowed",
+     "name": "OFL-1.1"
+    },
+    "drawAs": "paths"
+   },
+   "inter": {
+    "family": "Inter",
+    "src": "fonts/Inter-Regular.ttf",
+    "weight": 400,
+    "licence": {
+     "embedding": "allowed",
+     "name": "OFL-1.1"
+    }
+   }
+  },
+  "images": {
+   "waves": {
+    "src": "images/waves.png"
+   }
+  }
+ },
+ "layers": [
+  {
+   "type": "path",
+   "x": 0,
+   "y": 36,
+   "d": "M0 18V6h24V0h54v6h36v6h84V6h30v6h186V6h48V0h72v6h42v6h126V6h36V0h66v6h36v12Z",
+   "fill": "#0f3866"
+  },
+  {
+   "type": "rect",
+   "x": 0,
+   "y": 53,
+   "width": 840,
+   "height": 185,
+   "fill": "#0f3866"
+  },
+  {
+   "type": "image",
+   "asset": "waves",
+   "x": 40,
+   "y": 92,
+   "width": 96,
+   "height": 96,
+   "alt": ""
+  },
+  {
+   "type": "text",
+   "x": 164,
+   "y": 108.5,
+   "content": "Waves",
+   "font": "monocraft",
+   "fontSize": 27,
+   "lineHeight": 1.18519,
+   "fill": "#ffffff"
+  },
+  {
+   "type": "text",
+   "x": 164,
+   "y": 147,
+   "content": "The framework under every plugin",
+   "font": "inter",
+   "fontSize": 16,
+   "lineHeight": 1.5,
+   "fill": "#d6e4f0"
+  },
+  {
+   "type": "text",
+   "x": 456,
+   "y": 88,
+   "content": "Shared logic for menus, holograms,",
+   "font": "inter",
+   "fontSize": 16,
+   "lineHeight": 1.625,
+   "fill": "#e8f1f8"
+  },
+  {
+   "type": "text",
+   "x": 456,
+   "y": 114,
+   "content": "currencies, commands, packets, storage and",
+   "font": "inter",
+   "fontSize": 16,
+   "lineHeight": 1.625,
+   "fill": "#e8f1f8"
+  },
+  {
+   "type": "text",
+   "x": 456,
+   "y": 140,
+   "content": "more. A server installs one Waves jar and",
+   "font": "inter",
+   "fontSize": 16,
+   "lineHeight": 1.625,
+   "fill": "#e8f1f8"
+  },
+  {
+   "type": "text",
+   "x": 456,
+   "y": 166,
+   "content": "every plugin builds on it. Written in Kotlin.",
+   "font": "inter",
+   "fontSize": 16,
+   "lineHeight": 1.625,
+   "fill": "#e8f1f8"
+  }
+ ]
+}

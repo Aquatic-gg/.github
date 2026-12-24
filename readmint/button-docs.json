@@ -1,0 +1,27 @@
+{
+ "$schema": "https://raw.githubusercontent.com/MrLarkyy/Readmint/main/packages/format/schema/design-v0.schema.json",
+ "version": 0,
+ "title": "Read the docs",
+ "canvas": {
+  "width": 204,
+  "height": 58
+ },
+ "assets": {
+  "images": {
+   "button-docs": {
+    "src": "images/button-docs.png"
+   }
+  }
+ },
+ "layers": [
+  {
+   "type": "image",
+   "asset": "button-docs",
+   "x": 0,
+   "y": 0,
+   "width": 204,
+   "height": 58,
+   "alt": ""
+  }
+ ]
+}

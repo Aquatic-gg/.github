@@ -1,0 +1,274 @@
+{
+ "$schema": "https://raw.githubusercontent.com/MrLarkyy/Readmint/main/packages/format/schema/design-v0.schema.json",
+ "version": 0,
+ "title": "Join the Discord",
+ "canvas": {
+  "width": 320,
+  "height": 420,
+  "background": "#040d17"
+ },
+ "assets": {
+  "fonts": {
+   "monocraft": {
+    "family": "Monocraft",
+    "src": "fonts/monocraft-400.woff2",
+    "weight": 400,
+    "licence": {
+     "embedding": "allowed",
+     "name": "OFL-1.1"
+    },
+    "drawAs": "paths"
+   },
+   "inter": {
+    "family": "Inter",
+    "src": "fonts/Inter-Regular.ttf",
+    "weight": 400,
+    "licence": {
+     "embedding": "allowed",
+     "name": "OFL-1.1"
+    }
+   }
+  },
+  "images": {
+   "button-discord": {
+    "src": "images/button-discord.png"
+   },
+   "crab": {
+    "src": "images/crab.png"
+   }
+  }
+ },
+ "layers": [
+  {
+   "type": "path",
+   "x": 0,
+   "y": 0,
+   "d": "M-16 325L109 325L109 327L133 327L133 328L153 328L153 327L175 327L175 325L336 325L336 328L-16 328ZM-16 266L-1 266L-1 328L-16 328ZM-6 284L11 284L11 328L-6 328ZM6 301L23 301L23 328L6 328ZM16 307L38 307L38 328L16 328ZM28 316L52 316L52 328L28 328ZM45 322L74 322L74 328L45 328ZM70 325L109 325L109 328L70 328ZM175 325L226 325L226 328L175 328ZM209 322L241 322L241 328L209 328ZM226 316L260 316L260 328L226 328ZM246 310L268 310L268 328L246 328ZM263 301L285 301L285 328L263 328ZM275 293L299 293L299 328L275 328ZM292 278L307 278L307 328L292 328ZM304 263L319 263L319 328L304 328ZM316 251L338 251L338 328L316 328ZM-9 272L-9 231L-6 231L-6 222L-4 222L-4 219L-1 219L-1 231L-4 231L-4 242L1 242L1 236L4 236L4 231L6 231L6 245L4 245L4 248L-4 248L-4 275ZM6 293L6 263L4 263L4 254L1 254L1 251L-1 251L-1 263L1 263L1 275L-4 275L-4 269L-6 269L-6 263L-9 263L-9 278L-6 278L-6 281L1 281L1 296ZM13 307L13 257L16 257L16 248L18 248L18 245L21 245L21 257L18 257L18 269L23 269L23 263L26 263L26 257L28 257L28 272L26 272L26 275L18 275L18 310ZM26 313L26 290L28 290L28 281L30 281L30 278L33 278L33 290L30 290L30 301L35 301L35 296L38 296L38 290L40 290L40 304L38 304L38 307L30 307L30 316ZM40 319L40 298L38 298L38 290L35 290L35 287L33 287L33 298L35 298L35 310L30 310L30 304L28 304L28 298L26 298L26 313L28 313L28 316L35 316L35 322ZM231 319L231 298L233 298L233 290L236 290L236 287L238 287L238 298L236 298L236 310L241 310L241 304L243 304L243 298L246 298L246 313L243 313L243 316L236 316L236 322ZM263 304L263 269L260 269L260 260L258 260L258 257L255 257L255 269L258 269L258 281L253 281L253 275L250 275L250 269L248 269L248 284L250 284L250 287L258 287L258 307ZM282 298L282 278L285 278L285 269L287 269L287 266L290 266L290 278L287 278L287 290L292 290L292 284L294 284L294 278L297 278L297 293L294 293L294 296L287 296L287 301ZM297 293L297 245L294 245L294 236L292 236L292 234L290 234L290 245L292 245L292 257L287 257L287 251L285 251L285 245L282 245L282 260L285 260L285 263L292 263L292 296ZM314 272L314 231L312 231L312 222L309 222L309 219L307 219L307 231L309 231L309 242L304 242L304 236L302 236L302 231L299 231L299 245L302 245L302 248L309 248L309 275ZM331 260L331 219L329 219L329 210L326 210L326 207L324 207L324 219L326 219L326 231L321 231L321 225L319 225L319 219L316 219L316 234L319 234L319 236L326 236L326 263Z",
+   "fill": "#0c2036"
+  },
+  {
+   "type": "group",
+   "x": 28,
+   "y": 120,
+   "children": [
+    {
+     "type": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M0 0H8V8H0ZM2 2V6H6V2Z",
+     "fill": "#84d1e6"
+    },
+    {
+     "type": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M2 2H6V4H4V6H2Z",
+     "fill": "#b2fcfe"
+    }
+   ],
+   "opacity": 0.55
+  },
+  {
+   "type": "group",
+   "x": 46,
+   "y": 150,
+   "children": [
+    {
+     "type": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M0 0H5V5H0ZM2 2V3H3V2Z",
+     "fill": "#84d1e6"
+    },
+    {
+     "type": "rect",
+     "x": 2,
+     "y": 2,
+     "width": 1,
+     "height": 1,
+     "fill": "#b2fcfe"
+    }
+   ],
+   "opacity": 0.55
+  },
+  {
+   "type": "group",
+   "x": 286,
+   "y": 96,
+   "children": [
+    {
+     "type": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M0 0H6V6H0ZM2 2V4H4V2Z",
+     "fill": "#84d1e6"
+    },
+    {
+     "type": "rect",
+     "x": 2,
+     "y": 2,
+     "width": 2,
+     "height": 2,
+     "fill": "#b2fcfe"
+    }
+   ],
+   "opacity": 0.55
+  },
+  {
+   "type": "group",
+   "x": 270,
+   "y": 190,
+   "children": [
+    {
+     "type": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M0 0H5V5H0ZM2 2V3H3V2Z",
+     "fill": "#84d1e6"
+    },
+    {
+     "type": "rect",
+     "x": 2,
+     "y": 2,
+     "width": 1,
+     "height": 1,
+     "fill": "#b2fcfe"
+    }
+   ],
+   "opacity": 0.55
+  },
+  {
+   "type": "group",
+   "x": 150,
+   "y": 170,
+   "children": [
+    {
+     "type": "path",
+     "x": 0,
+     "y": 0,
+     "d": "M0 0H4V4H0ZM2 2V2H2V2Z",
+     "fill": "#84d1e6"
+    }
+   ],
+   "opacity": 0.55
+  },
+  {
+   "type": "image",
+   "asset": "button-discord",
+   "x": 44,
+   "y": 64,
+   "width": 232,
+   "height": 58,
+   "alt": ""
+  },
+  {
+   "type": "image",
+   "asset": "crab",
+   "x": 76,
+   "y": 172,
+   "width": 168,
+   "height": 168,
+   "alt": ""
+  },
+  {
+   "type": "path",
+   "x": 0,
+   "y": 0,
+   "d": "M-16 328L336 328L336 328L-16 328ZM-16 293L-1 293L-1 328L-16 328ZM-6 303L11 303L11 328L-6 328ZM6 313L23 313L23 328L6 328ZM16 316L38 316L38 328L16 328ZM28 321L52 321L52 328L28 328ZM45 325L74 325L74 328L45 328ZM70 326L109 326L109 328L70 328ZM175 326L226 326L226 328L175 328ZM209 325L241 325L241 328L209 328ZM226 321L260 321L260 328L226 328ZM246 318L268 318L268 328L246 328ZM263 313L285 313L285 328L263 328ZM275 308L299 308L299 328L275 328ZM292 300L307 300L307 328L292 328ZM304 291L319 291L319 328L304 328ZM316 285L338 285L338 328L316 328ZM-9 296L-9 273L-6 273L-6 268L-4 268L-4 266L-1 266L-1 273L-4 273L-4 280L1 280L1 276L4 276L4 273L6 273L6 281L4 281L4 283L-4 283L-4 298ZM6 308L6 291L4 291L4 286L1 286L1 285L-1 285L-1 291L1 291L1 298L-4 298L-4 295L-6 295L-6 291L-9 291L-9 300L-6 300L-6 301L1 301L1 310ZM13 316L13 288L16 288L16 283L18 283L18 281L21 281L21 288L18 288L18 295L23 295L23 291L26 291L26 288L28 288L28 296L26 296L26 298L18 298L18 318ZM26 320L26 306L28 306L28 301L30 301L30 300L33 300L33 306L30 306L30 313L35 313L35 310L38 310L38 306L40 306L40 315L38 315L38 316L30 316L30 321ZM40 323L40 311L38 311L38 306L35 306L35 305L33 305L33 311L35 311L35 318L30 318L30 315L28 315L28 311L26 311L26 320L28 320L28 321L35 321L35 325ZM231 323L231 311L233 311L233 306L236 306L236 305L238 305L238 311L236 311L236 318L241 318L241 315L243 315L243 311L246 311L246 320L243 320L243 321L236 321L236 325ZM263 315L263 295L260 295L260 290L258 290L258 288L255 288L255 295L258 295L258 301L253 301L253 298L250 298L250 295L248 295L248 303L250 303L250 305L258 305L258 316ZM282 311L282 300L285 300L285 295L287 295L287 293L290 293L290 300L287 300L287 306L292 306L292 303L294 303L294 300L297 300L297 308L294 308L294 310L287 310L287 313ZM297 308L297 281L294 281L294 276L292 276L292 275L290 275L290 281L292 281L292 288L287 288L287 285L285 285L285 281L282 281L282 290L285 290L285 291L292 291L292 310ZM314 296L314 273L312 273L312 268L309 268L309 266L307 266L307 273L309 273L309 280L304 280L304 276L302 276L302 273L299 273L299 281L302 281L302 283L309 283L309 298ZM331 290L331 266L329 266L329 261L326 261L326 260L324 260L324 266L326 266L326 273L321 273L321 270L319 270L319 266L316 266L316 275L319 275L319 276L326 276L326 291Z",
+   "fill": "#102943"
+  },
+  {
+   "type": "path",
+   "x": 20,
+   "y": 341,
+   "d": "M11 1h4v1h-4zM10 2h2v1h-2zM14 2h2v1h-2zM9 3h2v1h-2zM15 3h2v1h-2zM8 4h2v1h-2zM16 4h2v1h-2zM7 5h2v1h-2zM17 5h2v1h-2zM6 6h2v1h-2zM18 6h2v1h-2zM5 7h2v1h-2zM12 7h2v1h-2zM19 7h2v1h-2zM4 8h2v1h-2zM11 8h4v1h-4zM20 8h2v1h-2zM3 9h2v1h-2zM10 9h6v1h-6zM21 9h2v1h-2zM3 10h1v1h-1zM9 10h3v1h-3zM14 10h3v1h-3zM22 10h1v1h-1zM2 11h2v1h-2zM8 11h3v1h-3zM15 11h3v1h-3zM22 11h2v1h-2zM2 12h1v1h-1zM7 12h3v1h-3zM16 12h3v1h-3zM23 12h1v1h-1zM1 13h2v1h-2zM7 13h3v1h-3zM16 13h3v1h-3zM23 13h2v1h-2zM1 14h1v1h-1zM6 14h3v1h-3zM17 14h3v1h-3zM24 14h1v1h-1zM1 15h1v1h-1zM6 15h3v1h-3zM17 15h3v1h-3zM24 15h1v1h-1zM1 16h1v1h-1zM6 16h3v1h-3zM17 16h3v1h-3zM24 16h1v1h-1zM1 17h1v1h-1zM6 17h3v1h-3zM17 17h3v1h-3zM24 17h1v1h-1zM1 18h2v1h-2zM7 18h3v1h-3zM16 18h3v1h-3zM23 18h2v1h-2zM2 19h1v1h-1zM8 19h3v1h-3zM15 19h3v1h-3zM23 19h1v1h-1zM2 20h2v1h-2zM9 20h8v1h-8zM22 20h2v1h-2zM3 21h2v1h-2zM10 21h6v1h-6zM21 21h2v1h-2zM4 22h3v1h-3zM12 22h2v1h-2zM19 22h3v1h-3zM6 23h3v1h-3zM12 23h2v1h-2zM17 23h3v1h-3zM8 24h10v1h-10z",
+   "fill": "#040710"
+  },
+  {
+   "type": "path",
+   "x": 20,
+   "y": 341,
+   "d": "M12 2h2v1h-2zM11 3h4v1h-4zM10 4h6v1h-6zM9 5h8v1h-8zM9 6h7v1h-7z",
+   "fill": "#c1ffff"
+  },
+  {
+   "type": "path",
+   "x": 20,
+   "y": 341,
+   "d": "M8 6h1v1h-1zM16 6h2v1h-2zM7 7h5v1h-5zM14 7h5v1h-5zM6 8h5v1h-5zM15 8h5v1h-5zM5 9h5v1h-5zM16 9h5v1h-5zM4 10h5v1h-5zM17 10h5v1h-5zM6 11h2v1h-2zM18 11h1v1h-1z",
+   "fill": "#50e7f7"
+  },
+  {
+   "type": "path",
+   "x": 20,
+   "y": 341,
+   "d": "M12 10h2v1h-2zM12 11h3v1h-3zM12 12h4v1h-4z",
+   "fill": "#2756d2"
+  },
+  {
+   "type": "path",
+   "x": 20,
+   "y": 341,
+   "d": "M4 11h2v1h-2zM19 11h3v1h-3zM3 12h4v1h-4zM19 12h4v1h-4zM3 13h4v1h-4zM19 13h4v1h-4zM2 14h4v1h-4zM20 14h4v1h-4zM2 15h4v1h-4zM20 15h4v1h-4z",
+   "fill": "#16bae9"
+  },
+  {
+   "type": "path",
+   "x": 20,
+   "y": 341,
+   "d": "M11 11h1v1h-1zM10 12h2v1h-2zM10 13h6v1h-6zM9 14h8v1h-8zM12 15h5v1h-5z",
+   "fill": "#368fff"
+  },
+  {
+   "type": "path",
+   "x": 20,
+   "y": 341,
+   "d": "M9 15h3v1h-3zM9 16h8v1h-8zM9 17h8v1h-8zM10 18h6v1h-6zM11 19h4v1h-4z",
+   "fill": "#75eaff"
+  },
+  {
+   "type": "path",
+   "x": 20,
+   "y": 341,
+   "d": "M2 16h4v1h-4zM20 16h4v1h-4zM2 17h4v1h-4zM20 17h4v1h-4zM3 18h4v1h-4zM19 18h4v1h-4zM3 19h5v1h-5zM18 19h5v1h-5zM6 20h3v1h-3zM17 20h2v1h-2zM9 21h1v1h-1z",
+   "fill": "#2476ea"
+  },
+  {
+   "type": "path",
+   "x": 20,
+   "y": 341,
+   "d": "M4 20h2v1h-2zM19 20h3v1h-3zM5 21h4v1h-4zM16 21h5v1h-5zM7 22h5v1h-5zM14 22h5v1h-5zM9 23h3v1h-3zM14 23h3v1h-3z",
+   "fill": "#2e4bc4"
+  },
+  {
+   "type": "text",
+   "x": 54,
+   "y": 344.0,
+   "content": "Aquatic",
+   "font": "monocraft",
+   "fontSize": 18,
+   "lineHeight": 1.33333,
+   "fill": "#ffffff"
+  },
+  {
+   "type": "text",
+   "x": 20,
+   "y": 373,
+   "content": "Minecraft plugins from scratch, for Spigot and",
+   "font": "inter",
+   "fontSize": 12,
+   "lineHeight": 1.41667,
+   "fill": "#a9bdd0"
+  },
+  {
+   "type": "text",
+   "x": 20,
+   "y": 390,
+   "content": "Paper.",
+   "font": "inter",
+   "fontSize": 12,
+   "lineHeight": 1.41667,
+   "fill": "#a9bdd0"
+  }
+ ]
+}

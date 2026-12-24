@@ -1,0 +1,24 @@
+name: Readmint
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "readmint/**"
+      - ".github/workflows/readmint.yml"
+permissions:
+  contents: write
+concurrency:
+  group: readmint
+  cancel-in-progress: false
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: MrLarkyy/Readmint@v0.5.1
+        with:
+          commit-message: Update Readmint graphics
+          manifest: readmint/renders.json
+          data-file: readmint/data.json
+          output-dir: profile/assets

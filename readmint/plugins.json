@@ -1,0 +1,57 @@
+{
+ "$schema": "https://raw.githubusercontent.com/MrLarkyy/Readmint/main/packages/format/schema/design-v0.schema.json",
+ "version": 0,
+ "title": "Plugins",
+ "canvas": {
+  "width": 840,
+  "height": 179,
+  "background": "#0a2440"
+ },
+ "assets": {
+  "fonts": {
+   "monocraft": {
+    "family": "Monocraft",
+    "src": "fonts/monocraft-400.woff2",
+    "weight": 400,
+    "licence": {
+     "embedding": "allowed",
+     "name": "OFL-1.1"
+    },
+    "drawAs": "paths"
+   },
+   "inter": {
+    "family": "Inter",
+    "src": "fonts/Inter-Regular.ttf",
+    "weight": 400,
+    "licence": {
+     "embedding": "allowed",
+     "name": "OFL-1.1"
+    }
+   }
+  }
+ },
+ "layers": [
+  {
+   "type": "text",
+   "x": 40,
+   "y": 87.5,
+   "content": "Plugins",
+   "font": "monocraft",
+   "fontSize": 54,
+   "lineHeight": 1.16667,
+   "fill": "#ffffff"
+  },
+  {
+   "type": "text",
+   "x": 0,
+   "y": 119.5,
+   "content": "Each one has its pages in the docs.",
+   "font": "inter",
+   "fontSize": 18,
+   "lineHeight": 1.55556,
+   "fill": "#e8f1f8",
+   "width": 800,
+   "align": "end"
+  }
+ ]
+}

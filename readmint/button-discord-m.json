@@ -1,0 +1,27 @@
+{
+ "$schema": "https://raw.githubusercontent.com/MrLarkyy/Readmint/main/packages/format/schema/design-v0.schema.json",
+ "version": 0,
+ "title": "Join the Discord",
+ "canvas": {
+  "width": 320,
+  "height": 58
+ },
+ "assets": {
+  "images": {
+   "button-discord": {
+    "src": "images/button-discord.png"
+   }
+  }
+ },
+ "layers": [
+  {
+   "type": "image",
+   "asset": "button-discord",
+   "x": 44,
+   "y": 0,
+   "width": 232,
+   "height": 58,
+   "alt": ""
+  }
+ ]
+}

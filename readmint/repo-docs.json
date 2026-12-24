@@ -1,0 +1,80 @@
+{
+ "$schema": "https://raw.githubusercontent.com/MrLarkyy/Readmint/main/packages/format/schema/design-v0.schema.json",
+ "version": 0,
+ "title": "docs",
+ "canvas": {
+  "width": 840,
+  "height": 176,
+  "background": "#08192b"
+ },
+ "assets": {
+  "fonts": {
+   "monocraft": {
+    "family": "Monocraft",
+    "src": "fonts/monocraft-400.woff2",
+    "weight": 400,
+    "licence": {
+     "embedding": "allowed",
+     "name": "OFL-1.1"
+    },
+    "drawAs": "paths"
+   },
+   "inter": {
+    "family": "Inter",
+    "src": "fonts/Inter-Regular.ttf",
+    "weight": 400,
+    "licence": {
+     "embedding": "allowed",
+     "name": "OFL-1.1"
+    }
+   }
+  }
+ },
+ "layers": [
+  {
+   "type": "path",
+   "x": 0,
+   "y": 0,
+   "d": "M42 0h756v2h2v72h-2v2h-756v-2h-2v-72h2Z",
+   "fill": "#27435f"
+  },
+  {
+   "type": "rect",
+   "x": 42,
+   "y": 2,
+   "width": 756,
+   "height": 72,
+   "fill": "#06121f"
+  },
+  {
+   "type": "text",
+   "x": 66,
+   "y": 26.0,
+   "content": "docs",
+   "font": "monocraft",
+   "fontSize": 18,
+   "lineHeight": 1.33333,
+   "fill": "#ffffff"
+  },
+  {
+   "type": "text",
+   "x": 762,
+   "y": 26.0,
+   "content": "→",
+   "font": "monocraft",
+   "fontSize": 18,
+   "lineHeight": 1.33333,
+   "fill": "#b2fcfe"
+  },
+  {
+   "type": "text",
+   "x": 286,
+   "y": 27,
+   "content": "The documentation site, built with Astro Starlight",
+   "font": "inter",
+   "fontSize": 15,
+   "lineHeight": 1.46667,
+   "fill": "#d6e4f0"
+  }
+ ]
+}

@@ -1,0 +1,147 @@
+{
+ "$schema": "https://raw.githubusercontent.com/MrLarkyy/Readmint/main/packages/format/schema/renders-v0.schema.json",
+ "renders": [
+  {
+   "name": "brand",
+   "design": "brand.json",
+   "variants": [
+    "dark"
+   ]
+  },
+  {
+   "name": "brand-m",
+   "design": "brand-m.json",
+   "variants": [
+    "dark"
+   ]
+  },
+  {
+   "name": "button-docs",
+   "design": "button-docs.json"
+  },
+  {
+   "name": "button-docs-m",
+   "design": "button-docs-m.json"
+  },
+  {
+   "name": "button-discord",
+   "design": "button-discord.json"
+  },
+  {
+   "name": "button-discord-m",
+   "design": "button-discord-m.json"
+  },
+  {
+   "name": "hero",
+   "design": "hero.json"
+  },
+  {
+   "name": "hero-m",
+   "design": "hero-m.json"
+  },
+  {
+   "name": "plugins",
+   "design": "plugins.json"
+  },
+  {
+   "name": "plugins-m",
+   "design": "plugins-m.json"
+  },
+  {
+   "name": "plugin-crates",
+   "design": "plugin-crates.json"
+  },
+  {
+   "name": "plugin-crates-m",
+   "design": "plugin-crates-m.json"
+  },
+  {
+   "name": "plugin-currencies",
+   "design": "plugin-currencies.json"
+  },
+  {
+   "name": "plugin-currencies-m",
+   "design": "plugin-currencies-m.json"
+  },
+  {
+   "name": "plugin-holograms",
+   "design": "plugin-holograms.json"
+  },
+  {
+   "name": "plugin-holograms-m",
+   "design": "plugin-holograms-m.json"
+  },
+  {
+   "name": "plugin-menus",
+   "design": "plugin-menus.json"
+  },
+  {
+   "name": "plugin-menus-m",
+   "design": "plugin-menus-m.json"
+  },
+  {
+   "name": "plugin-npcs",
+   "design": "plugin-npcs.json"
+  },
+  {
+   "name": "plugin-npcs-m",
+   "design": "plugin-npcs-m.json"
+  },
+  {
+   "name": "plugin-waves",
+   "design": "plugin-waves.json"
+  },
+  {
+   "name": "plugin-waves-m",
+   "design": "plugin-waves-m.json"
+  },
+  {
+   "name": "worked-with",
+   "design": "worked-with.json"
+  },
+  {
+   "name": "worked-with-m",
+   "design": "worked-with-m.json"
+  },
+  {
+   "name": "open-source",
+   "design": "open-source.json"
+  },
+  {
+   "name": "open-source-m",
+   "design": "open-source-m.json"
+  },
+  {
+   "name": "repo-testimpact",
+   "design": "repo-testimpact.json"
+  },
+  {
+   "name": "repo-testimpact-m",
+   "design": "repo-testimpact-m.json"
+  },
+  {
+   "name": "repo-bot",
+   "design": "repo-bot.json"
+  },
+  {
+   "name": "repo-bot-m",
+   "design": "repo-bot-m.json"
+  },
+  {
+   "name": "repo-docs",
+   "design": "repo-docs.json"
+  },
+  {
+   "name": "repo-docs-m",
+   "design": "repo-docs-m.json"
+  },
+  {
+   "name": "community",
+   "design": "community.json"
+  },
+  {
+   "name": "community-m",
+   "design": "community-m.json"
+  }
+ ]
+}

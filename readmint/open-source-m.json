@@ -1,0 +1,55 @@
+{
+ "$schema": "https://raw.githubusercontent.com/MrLarkyy/Readmint/main/packages/format/schema/design-v0.schema.json",
+ "version": 0,
+ "title": "Open source",
+ "canvas": {
+  "width": 320,
+  "height": 159,
+  "background": "#08192b"
+ },
+ "assets": {
+  "fonts": {
+   "monocraft": {
+    "family": "Monocraft",
+    "src": "fonts/monocraft-400.woff2",
+    "weight": 400,
+    "licence": {
+     "embedding": "allowed",
+     "name": "OFL-1.1"
+    },
+    "drawAs": "paths"
+   },
+   "inter": {
+    "family": "Inter",
+    "src": "fonts/Inter-Regular.ttf",
+    "weight": 400,
+    "licence": {
+     "embedding": "allowed",
+     "name": "OFL-1.1"
+    }
+   }
+  }
+ },
+ "layers": [
+  {
+   "type": "text",
+   "x": 20,
+   "y": 56.0,
+   "content": "Open source",
+   "font": "monocraft",
+   "fontSize": 36,
+   "lineHeight": 1.16667,
+   "fill": "#ffffff"
+  },
+  {
+   "type": "text",
+   "x": 20,
+   "y": 108,
+   "content": "Public repositories on GitHub.",
+   "font": "inter",
+   "fontSize": 15,
+   "lineHeight": 1.53333,
+   "fill": "#e8f1f8"
+  }
+ ]
+}
