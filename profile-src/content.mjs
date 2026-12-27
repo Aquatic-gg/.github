@@ -5,7 +5,7 @@ const docs = 'https://docs.aquatic.gg';
 export const links = {
   docs,
   discord: 'https://discord.aquatic.gg',
-  // https://aquatic.gg does not show our website yet. Put the address here when it does and the sign with the logo links to it.
+  // https://aquatic.gg does not show our website yet. Put the address here when it does and the picture with the logo links to it.
   website: null,
 };
 

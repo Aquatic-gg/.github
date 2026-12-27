@@ -12,7 +12,6 @@ import { Sculpt, type Model } from 'site/model';
 import { shine } from 'site/motes';
 import { clouds, island, ledge } from 'site/reef';
 import { depthMap, sea } from 'site/sea';
-import { sign, BOARD } from 'site/sign';
 import { Squids } from 'site/squid';
 import { loadTextures } from 'site/textures';
 import { Turtle } from 'site/turtle';
@@ -106,7 +105,6 @@ let squids: Squids;
 let fish: Fish;
 let props: ReturnType<Sculpt['build']>;
 let hoard: { base: number; lid: number };
-let board: number;
 const lamps = { turtle: shine(), hoard: shine() };
 
 const y = (row: number) => -row / place.block;
@@ -149,7 +147,6 @@ async function build(): Promise<void> {
   fish = new Fish(1);
   add('fish', fish.group);
   const sculpt = new Sculpt();
-  board = sign(sculpt);
   hoard = chest(sculpt, null, 0, 0, 0);
   props = sculpt.build();
   add('props', props.mesh);
@@ -348,7 +345,7 @@ function fit(from: [number, number][], to: [number, number][]): Matrix {
 }
 
 export const tools = {
-  Color, Vector3, Quaternion, MathUtils, TURN, DEGREE, DISTANCE, BOARD, GEODE, dune, sea, cast, scene, lamps, y, x, spot, lamp, take, puppet, arrange,
+  Color, Vector3, Quaternion, MathUtils, TURN, DEGREE, DISTANCE, GEODE, dune, sea, cast, scene, lamps, y, x, spot, lamp, take, puppet, arrange,
   get turtle() { return turtle; },
   get whale() { return whale; },
   get crab() { return crab; },
@@ -357,6 +354,5 @@ export const tools = {
   get props() { return props; },
   get hoard() { return props.bones[hoard.base]; },
   get lid() { return props.bones[hoard.lid]; },
-  get board() { return props.bones[board]; },
 };
 export const ready = build();

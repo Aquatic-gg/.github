@@ -66,19 +66,10 @@ export async function top(water, layout, kind) {
   const shade = sheet.define('g', (id) => `<radialGradient id="${id}"><stop stop-color="#04183a"/><stop offset=".45" stop-color="#04183a" stop-opacity=".8"/><stop offset="1" stop-color="#04183a" stop-opacity="0"/></radialGradient>`);
   sheet.add(`<ellipse cx="${middle}" cy="${row}" rx="${rx}" ry="${ry}" fill="url(#${shade})" opacity="${strength}"/>`);
 
-  const { sign } = at;
-  const swing = sheet.move('from{transform:rotate(-1deg)}to{transform:rotate(1deg)}', '3.6s ease-in-out infinite alternate', `transform-origin:${sign.x}px ${brim}px`);
-  const board = { x: sign.x - sign.width / 2, y: sign.y - sign.height / 2, width: sign.width, height: sign.height };
-  sheet.add(`<g class="${swing}">`);
-  for (const chain of sign.chains) {
-    for (let y = brim - 8; y < board.y; y += 14) sheet.add(`<path fill="#2c3547" d="M${chain - 4} ${y}h8v10h-8zm3 3v4h2v-4z" fill-rule="evenodd"/><path fill="#59667e" d="M${chain - 4} ${y}h2v10h-2z"/><path fill="#1b2230" d="M${chain - 1} ${y + 8}h3v8h-3z"/>`);
-  }
-  sheet.add(picture(`${kind}-sign-board`));
-  const lettering = width('mono', brand, sign.size);
-  const start = sign.x - (sign.logo + sign.gap + lettering) / 2;
-  sheet.add(image({ x: start, y: sign.y - sign.logo / 2, width: sign.logo, height: sign.logo }, inline(read('images/aquatic.svg'), 'svg+xml')));
-  line(sheet, brand, { face: 'mono', x: start + sign.logo + sign.gap, y: sign.y + sign.size * 0.33, size: sign.size, fill: '#fff6e0', shadow: { by: sign.size / 12, colour: '#1c0d03' } });
-  sheet.add('</g></g>');
+  const { mark } = at;
+  sheet.add(image({ x: mark.x, y: mark.y - mark.logo / 2, width: mark.logo, height: mark.logo }, inline(read('images/aquatic.svg'), 'svg+xml')));
+  line(sheet, brand, { face: 'mono', x: mark.x + mark.logo + mark.gap, y: mark.y + mark.size * 0.33, size: mark.size, fill: INK });
+  sheet.add('</g>');
 
   for (const [name, [x, y], seconds, delay] of [['low', at.palms.low, 5.4, 2], ['tall', at.palms.tall, 6.6, 0]]) {
     sheet.add(picture(`${kind}-palms-${name}`, `class="${sheet.move('from{transform:skewX(-1.1deg)}to{transform:skewX(1.1deg)}', `${seconds}s ease-in-out -${delay}s infinite alternate`, `transform-origin:${x}px ${y}px`)}"`));

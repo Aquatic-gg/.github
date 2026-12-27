@@ -18,7 +18,7 @@ export const desktop = {
   ground: { from: -20, block: 40, floor: 2990, depth: [2, 2, 3, 3, 4, 3, 4, 4, 5, 5, 4, 5, 5, 4, 4, 5, 4, 3, 4, 3, 3, 2] },
   hero: {
     top: 24, height: 596,
-    sign: { x: 200, y: 150, width: 300, height: 82, chains: [80, 320], logo: 52, size: 36, gap: 14 },
+    mark: { x: 40, y: 140, logo: 78, size: 54, gap: 18 },
     shade: [180, 452, 330, 166, 0.62],
     title: { x: 40, rows: [380, 433, 486], size: 45 },
     text: { x: 41, y: 525, size: 17, leading: 25, room: 330 },
@@ -81,7 +81,7 @@ export const mobile = {
   ground: { from: -8, block: 24, floor: 3495, depth: [2, 3, 3, 4, 4, 5, 4, 5, 5, 4, 4, 3, 3, 2] },
   hero: {
     top: -6, height: 450,
-    sign: { x: 112, y: 78, width: 196, height: 53.5, chains: [36, 188], logo: 32, size: 27, gap: 8 },
+    mark: { x: 16, y: 74, logo: 52, size: 36, gap: 12 },
     shade: [130, 330, 230, 130, 0.62],
     title: { x: 16, rows: [274, 316, 358], size: 36 },
     text: { x: 16, y: 388, size: 16, leading: 23, room: 290 },

@@ -3,7 +3,7 @@ import { BODIES, skinAt } from 'site/mobs';
 import type { SkinName } from 'site/tiles';
 import { ready as built, tools, type Frame, type Matrix, type Part, type Picture, type Place } from './scene';
 
-const { sea, cast, spot, lamp, take, puppet, arrange, dune, x, y, TURN, DISTANCE, BOARD, GEODE } = tools;
+const { sea, cast, spot, lamp, take, puppet, arrange, dune, x, y, TURN, DISTANCE, GEODE } = tools;
 const { degToRad } = MathUtils;
 const { sin, cos } = Math;
 
@@ -30,7 +30,6 @@ interface View {
     /** On a tall page the camera would see the reefs from high above, so they get a picture with a camera of their own. */
     reef?: { eye: number; top: number; bottom: number };
   };
-  sign: { column: number; row: number; width: number };
   turtle: { eye: number; column: number; row: number; size: number; angles: Triple; frame: [number, number, number, number]; ratio: number };
   open: { eye: number; top: number; bottom: number; ratio: number };
   whale: { column: number; row: number; scale: number; turn: number; frame: [number, number]; ratio: number };
@@ -47,7 +46,6 @@ const DESKTOP: View = {
     ledges: { left: [-30, 1080, -13], right: [880, 1090, -12], scale: 1 },
     shimmer: [262, 420], rays: 700,
   },
-  sign: { column: 200, row: 150, width: 300 },
   turtle: { eye: 470, column: 626, row: 466, size: 2.4, angles: [-34, 24, 5], frame: [340, 900, 200, 640], ratio: 1.6 },
   open: { eye: 1720, top: 1300, bottom: 2060, ratio: 1.5 },
   whale: { column: 390, row: 1500, scale: 0.185, turn: -66, frame: [1310, 1690], ratio: 1.5 },
@@ -65,7 +63,6 @@ const MOBILE: View = {
     shimmer: [180, 276], rays: 560,
     reef: { eye: 950, top: 480, bottom: 1760 },
   },
-  sign: { column: 112, row: 78, width: 196 },
   turtle: { eye: 730, column: 172, row: 744, size: 2.9, angles: [-34, 24, 5], frame: [0, 320, 570, 880], ratio: 2 },
   open: { eye: 1960, top: 1540, bottom: 2420, ratio: 1.5 },
   whale: { column: 141, row: 1822, scale: 0.128, turn: -66, frame: [1694, 1950], ratio: 2 },
@@ -256,22 +253,6 @@ const names = (view: View): Record<string, () => Shot> => {
       return { pieces: { tall: take(frame, ['island', 'palmTall']), low: take(frame, ['island', 'palmLow']) }, quality: 74, kind: 'cut' };
     },
 
-    /** The front of the wooden sign and nothing else. */
-    sign() {
-      clear(view);
-      const { column, row, width } = view.sign;
-      const { board, hoard, lid, props } = tools;
-      const height = (width * BOARD.h) / BOARD.w;
-      hoard.scale.setScalar(0);
-      lid.scale.setScalar(0);
-      board.position.copy(spot(column, row, 0, row));
-      board.rotation.set(0, 0, 0);
-      board.scale.setScalar(width / view.place.block / BOARD.w);
-      lamp(0, board.position.clone().add(new Vector3(-2, 2, 4)), 30, [3.4, 2.9, 2.2]);
-      props.pose();
-      return { pieces: { board: take({ left: column - width / 2, right: column + width / 2, top: row - height / 2, bottom: row + height / 2, eye: row, ratio: 2, glare: 0 }, ['props']) }, quality: 85 };
-    },
-
     turtle() {
       clear(view);
       const { turtle } = tools;
@@ -356,9 +337,8 @@ const names = (view: View): Record<string, () => Shot> => {
       wreck.position.set(ship.at[0], floor + ship.at[1], ship.at[2]);
       wreck.rotation.set(0.06, 0.2, 0.05);
       wreck.scale.setScalar(ship.scale);
-      const { board, hoard, lid, props } = tools;
+      const { hoard, lid, props } = tools;
       const at = hoardAt(view);
-      board.scale.setScalar(0);
       lid.scale.setScalar(1);
       hoard.position.copy(at);
       hoard.rotation.set(0.07, -0.5, 0.03);
