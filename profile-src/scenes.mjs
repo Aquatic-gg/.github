@@ -9,7 +9,7 @@ const FOAM = '#b2fcfe';
 const SOFT = '#dbe8f3';
 const INK = '#061c3c';
 const TURTLE = ['handFar', 'armFar', 'handNear', 'armNear', 'legFar', 'legNear', 'tail', 'body', 'head'];
-const WHALE = ['flipperFar', 'flukes', 'tailEnd', 'tailMiddle', 'tailStart', 'mouth', 'body', 'head', 'flipperNear'];
+const WHALE = ['flipperFar', 'flukes', 'tailEnd', 'tailMiddle', 'tailStart', 'body', 'mouth', 'head', 'flipperNear'];
 const CRAB = ['legs', 'body', 'eyes', 'arm0', 'hand0', 'arm1', 'hand1'];
 
 /** Pixel art is enlarged by whole pixels here; what the browser does to fit it into the page is then no longer visible. */

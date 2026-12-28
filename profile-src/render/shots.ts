@@ -313,8 +313,8 @@ const names = (view: View): Record<string, () => Shot> => {
         { name: 'tailEnd', bones: [tail[2]] },
         { name: 'tailMiddle', bones: [tail[1]] },
         { name: 'tailStart', bones: [tail[0]] },
-        { name: 'mouth', bones: [mouth] },
         { name: 'body', bones: rest },
+        { name: 'mouth', bones: [mouth] },
         { name: 'head', bones: [head, ...lids], over: true },
         { name: 'flipperNear', bones: near, over: true },
       ], 24, pose);
