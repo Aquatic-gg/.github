@@ -48,7 +48,7 @@ const DESKTOP: View = {
   },
   turtle: { eye: 470, column: 626, row: 466, size: 2.4, angles: [-34, 24, 5], frame: [340, 900, 200, 640], ratio: 1.6 },
   open: { eye: 1720, top: 1300, bottom: 2060, ratio: 1.5 },
-  whale: { column: 390, row: 1500, scale: 0.185, turn: -66, frame: [1310, 1690], ratio: 1.5 },
+  whale: { column: 356, row: 1492, scale: 0.18, turn: -66, frame: [1310, 1690], ratio: 1.5 },
   deep: { eye: 2630, top: 1890, bottom: 3190, ratio: 1.5, cliffs: 1, wreck: { at: [-1, 2.6, -16], scale: 0.54 }, chest: { column: 610, scale: 0.105 }, glow: [[170, 2420, -5], [640, 2570, -7]] },
   crab: { column: 235, width: 5.2 },
   squid: { size: 1.6, ratio: 1.6 },
@@ -65,7 +65,7 @@ const MOBILE: View = {
   },
   turtle: { eye: 730, column: 172, row: 744, size: 2.9, angles: [-34, 24, 5], frame: [0, 320, 570, 880], ratio: 2 },
   open: { eye: 1960, top: 1540, bottom: 2420, ratio: 1.5 },
-  whale: { column: 141, row: 1822, scale: 0.128, turn: -66, frame: [1694, 1950], ratio: 2 },
+  whale: { column: 130, row: 1822, scale: 0.121, turn: -66, frame: [1694, 1950], ratio: 2 },
   deep: { eye: 3180, top: 2200, bottom: 3635, ratio: 2, cliffs: 2.5, wreck: { at: [-1.4, 2.6, -16], scale: 0.42 }, chest: { column: 204, scale: 0.12 }, glow: [[62, 3020, -5], [262, 3230, -7]] },
   crab: { column: 88, width: 4.8 },
   squid: { size: 2, ratio: 2.4 },
@@ -144,6 +144,7 @@ interface CrabJoints { body: Object3D; eyes: Object3D; arms: { arm: Object3D; ha
 function cruise({ whale: { column, row, scale, turn: yaw, frame: [top, bottom] } }: View) {
   const { root } = tools.whale;
   const { head, mouth, tail, flippers, lids } = tools.whale as unknown as WhaleJoints;
+  const bank = tail[3].rotation.z;
   const at = spot(column, row, -8, (top + bottom) / 2);
   return (turn: number) => {
     const beat = turn * TURN;
@@ -151,6 +152,8 @@ function cruise({ whale: { column, row, scale, turn: yaw, frame: [top, bottom] }
     root.position.set(at.x, at.y + 0.22 * sin(beat - 1.2), at.z);
     root.rotation.set(0.015 * sin(beat), degToRad(yaw), 0.02 * sin(beat + 0.4));
     tail.forEach((part, i) => (part.rotation.x = [0.07, 0.11, 0.16, 0.3][i] * sin(beat - 0.6 * i)));
+    // At the top of the stroke the tail would be edge-on to the profile camera.
+    tail[3].rotation.z = bank + 0.125 * (1 - cos(beat));
     head.rotation.x = -0.035 * sin(beat + 0.6);
     mouth.rotation.x = 0.05 + 0.03 * sin(beat);
     flippers.forEach(([shoulder, elbow, tip], i) => {
@@ -269,11 +272,11 @@ const names = (view: View): Record<string, () => Shot> => {
         { name: 'armFar', bones: [arms[0].arm] },
         { name: 'handNear', bones: [arms[1].hand] },
         { name: 'armNear', bones: [arms[1].arm] },
-        { name: 'legFar', bones: [legs[0].leg] },
-        { name: 'legNear', bones: [legs[1].leg] },
+        { name: 'legFar', bones: [legs[0].leg, ...legs[0].leg.children] },
+        { name: 'legNear', bones: [legs[1].leg, ...legs[1].leg.children] },
         { name: 'tail', bones: [parts.tail] },
         { name: 'body', bones: [turtle.root, parts.chest, parts.lid] },
-        { name: 'head', bones: [parts.head], over: true },
+        { name: 'head', bones: [parts.head, parts.eyes], over: true },
       ], 24, pose);
       const { turtle: shine } = tools.lamps;
       shine.position.copy(mouth);

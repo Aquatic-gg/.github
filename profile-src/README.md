@@ -35,10 +35,11 @@ The narrow page starts at a window of 900 px and not at a phone: next to the sid
 Only needed when the sea itself should look different. It needs Chrome and a local checkout of the website with its packages installed:
 
 ```sh
-node render/render.mjs --site <website>/frontend --only whale
+node render/render.mjs --site <website>/frontend --only desktop-whale,mobile-whale
 ```
 
-`render/shots.ts` lists the shots, `render/scene.ts` sets the sea up for them.
+`render/shots.ts` lists the shots, `render/scene.ts` sets the sea up for them. Each layout has its own shot name.
+Run `npm run build` again after rendering to embed the new pictures in the SVGs.
 
 ## Readmint
 

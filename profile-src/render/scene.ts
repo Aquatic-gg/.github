@@ -279,9 +279,12 @@ export type Matrix = [number, number, number, number, number, number];
 function puppet(model: Model, name: string, frame: Frame, parts: Part[], count: number, pose: (turn: number) => void): { pieces: Record<string, Picture>; motion: Record<string, Matrix[]> } {
   const { mesh, bones } = model;
   const { material } = mesh;
-  const holdout = 'if (vPlain > 1.5) { gl_FragColor = vec4(0.); return; }\n          vec2 uv = texel(vUv, uSize)';
+  // Only painted texels of a layer can hide a joint behind it.
+  const cutout = 'if (skin.a < .04) discard;';
+  const holdout = cutout + '\n          if (vPlain > 1.5) { gl_FragColor = vec4(0.); return; }';
   if (!material.fragmentShader.includes(holdout)) {
-    material.fragmentShader = material.fragmentShader.replace('vec2 uv = texel(vUv, uSize)', holdout);
+    if (!material.fragmentShader.includes(cutout)) throw new Error('The model shader no longer has the expected alpha test.');
+    material.fragmentShader = material.fragmentShader.replace(cutout, holdout);
     material.alphaToCoverage = false;
     material.needsUpdate = true;
   }
