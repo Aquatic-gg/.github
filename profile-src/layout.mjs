@@ -22,7 +22,7 @@ export const desktop = {
     shade: [180, 452, 330, 166, 0.62],
     title: { x: 40, rows: [380, 433, 486], size: 45 },
     text: { x: 41, y: 525, size: 17, leading: 25, room: 330 },
-    palms: { tall: [656, 262], low: [800, 262] },
+    palms: { tall: [598, 233], low: [750, 223] },
   },
   turtle: { in: 'hero', seconds: 8 },
   buttons: {
@@ -85,7 +85,7 @@ export const mobile = {
     shade: [130, 330, 230, 130, 0.62],
     title: { x: 16, rows: [274, 316, 358], size: 36 },
     text: { x: 16, y: 388, size: 16, leading: 23, room: 290 },
-    palms: { tall: [262, 190], low: [313, 190] },
+    palms: { tall: [224, 178], low: [300, 176] },
   },
   turtle: { in: 'reef', seconds: 8 },
   buttons: {
