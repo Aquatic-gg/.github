@@ -42,6 +42,8 @@ export interface Frame {
   ratio: number;
   cut?: boolean;
   glare?: number;
+  /** Painted first, one over another and all under the rest, each from a height of its own if it has one. */
+  behind?: { show: string[]; eye?: number }[];
 }
 
 const FULL = 'varying vec2 vUv; void main() { vUv = uv; gl_Position = vec4(position.xy, 0., 1.); }';
@@ -244,10 +246,8 @@ export interface Picture {
   data: string;
 }
 
-/** One picture as raw RGBA, rows from the top. */
-function take(frame: Frame, show: string[]): Picture {
-  const { left = 0, right = place.width, top, bottom, ratio, cut = false, glare = 0.3 } = frame;
-  const [width, height] = [Math.round((right - left) * ratio), Math.round((bottom - top) * ratio)];
+/** Leaves only the named things on the stage. */
+function only(show: string[]): void {
   for (const thing of cast.values()) thing.visible = false;
   for (const name of show) {
     const thing = cast.get(name);
@@ -255,14 +255,22 @@ function take(frame: Frame, show: string[]): Picture {
     thing.visible = true;
   }
   if (['sky', 'ceiling', 'waterline', 'raysNear', 'raysFar'].some((name) => show.includes(name))) cast.get('water')!.visible = true;
+}
 
-  const camera = aim(frame);
+/** One picture as raw RGBA, rows from the top. */
+function take(frame: Frame, show: string[]): Picture {
+  const { left = 0, right = place.width, top, bottom, ratio, cut = false, glare = 0.3, behind = [] } = frame;
+  const [width, height] = [Math.round((right - left) * ratio), Math.round((bottom - top) * ratio)];
   caustics.update(renderer);
   const main = new WebGLRenderTarget(width, height, { type: HalfFloatType, samples: 4, minFilter: LinearFilter });
   const out = new WebGLRenderTarget(width, height, { type: UnsignedByteType, depthBuffer: false });
   renderer.setRenderTarget(main);
   renderer.clear();
-  renderer.render(scene, camera);
+  for (const layer of [...behind, { show }]) {
+    only(layer.show);
+    renderer.clearDepth();
+    renderer.render(scene, aim({ ...frame, eye: layer.eye ?? frame.eye }));
+  }
 
   const levels = Array.from({ length: 6 }, (_, i) => new WebGLRenderTarget(Math.max(1, width >> (i + 1)), Math.max(1, height >> (i + 1)), {
     type: HalfFloatType, depthBuffer: false, minFilter: LinearFilter,

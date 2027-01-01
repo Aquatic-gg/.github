@@ -27,7 +27,7 @@ interface View {
     island: { column: number; scale: number; z: number; rise: number; turn: number };
     ledges: { left: Triple; right: Triple; scale: number };
     shimmer: [number, number]; rays: number;
-    /** On a tall page the camera would see the reefs from high above, so they get a picture with a camera of their own. */
+    /** On a tall page the camera would see the reefs from high above, so the side reefs get a picture with a camera of their own. */
     reef?: { eye: number; top: number; bottom: number };
   };
   turtle: { eye: number; column: number; row: number; size: number; angles: Triple; frame: [number, number, number, number]; ratio: number };
@@ -226,7 +226,13 @@ const names = (view: View): Record<string, () => Shot> => {
     /** Sky, waterline and the reefs down to the open water. */
     shore: () => ({ pieces: { plate: take(shore(view), coast) }, quality: 92 }),
 
-    ...(view.shore.reef && { reef: () => ({ pieces: { plate: take({ ...shore(view), ...view.shore.reef }, LAND) }, quality: 92 }) }),
+    /** The rock under the island goes on from the shore, so it is seen from the same height; from another one it would be there twice. */
+    ...(view.shore.reef && {
+      reef: () => {
+        const behind = [{ show: OPEN.filter((name) => name !== 'raysNear') }, { show: ['island', 'rock'], eye: view.shore.eye }];
+        return { pieces: { plate: take({ ...shore(view), ...view.shore.reef, behind }, ['raysNear', 'ledgeLeft', 'ledgeRight']) }, quality: 92 };
+      },
+    }),
 
     /** The surface at other moments, to be faded one over another. */
     shimmer() {
