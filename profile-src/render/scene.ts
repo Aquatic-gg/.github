@@ -3,8 +3,10 @@
 import {
   Color, HalfFloatType, LinearFilter, LinearSRGBColorSpace, Mesh, NoBlending, AdditiveBlending, NoToneMapping, Object3D, OrthographicCamera, PerspectiveCamera,
   PlaneGeometry, Scene, ShaderMaterial, UnsignedByteType, Vector2, Vector3, WebGLRenderer, WebGLRenderTarget, Quaternion, MathUtils,
+  type BufferGeometry,
 } from 'three';
 import { cliff, dune, seabed, GEODE } from 'site/abyss';
+import { Blocks } from 'site/blocks';
 import { chest } from 'site/chest';
 import { Crab } from 'site/crab';
 import { Fish } from 'site/fish';
@@ -121,6 +123,42 @@ const add = (name: string, thing: Object3D) => {
   return thing;
 };
 
+/**
+ * Takes away what hangs in the water with nothing under it: loose sand, shelves one block thick and the plants on them. The camera of the
+ * website passes them in a moment, on a still picture they look like a mistake.
+ */
+function tidy(blocks: Blocks): void {
+  const { w, h, d } = blocks;
+  for (let changed = true; changed;) {
+    changed = false;
+    for (let y = 1; y < h; y++) for (let z = 0; z < d; z++) for (let x = 0; x < w; x++) {
+      const name = blocks.get(x, y, z);
+      if (!name || blocks.get(x, y - 1, z)) continue;
+      const cube = blocks.solid(x, y, z);
+      const loose = cube ? name === 'sand' || name === 'sandstone' : !name.endsWith('Wall');
+      const shelf = cube && !blocks.solid(x, y + 1, z);
+      const held = [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dz]) => blocks.solid(x + dx, y, z + dz));
+      if (!loose && !shelf && held) continue;
+      blocks.set(x, y, z, null);
+      changed = true;
+    }
+  }
+}
+
+/** Builds reefs of the website, each tidied before it becomes a mesh. Only the palms are made of half blocks, and they may hang in the air. */
+async function tidied(make: () => Promise<void>): Promise<void> {
+  const { mesh } = Blocks.prototype;
+  Blocks.prototype.mesh = function () {
+    if ((this as unknown as { cut: number }).cut === 1) tidy(this);
+    return mesh.call(this);
+  };
+  try {
+    await make();
+  } finally {
+    Blocks.prototype.mesh = mesh;
+  }
+}
+
 async function build(): Promise<void> {
   await loadTextures();
   caustics = new Caustics();
@@ -128,10 +166,12 @@ async function build(): Promise<void> {
   add('water', water);
   ['sky', 'ceiling', 'waterline', 'raysNear', 'raysFar'].forEach((name, i) => cast.set(name, water.children[i]));
   add('clouds', await clouds());
-  const land = add('island', await island());
-  ['palmTall', 'palmLow', 'rock'].forEach((name, i) => cast.set(name, land.children[i]));
-  add('ledgeLeft', await ledge(5, 15, 17, 13, -1));
-  add('ledgeRight', await ledge(12, 13, 15, 12, 1, 0.2));
+  await tidied(async () => {
+    const land = add('island', await island());
+    ['palmTall', 'palmLow', 'rock'].forEach((name, i) => cast.set(name, land.children[i]));
+    add('ledgeLeft', await ledge(6, 15, 17, 13, -1));
+    add('ledgeRight', await ledge(12, 13, 15, 12, 1, 0.2));
+  });
   add('seabed', await seabed());
   add('cliffLeft', await cliff(31, -1));
   add('cliffRight', await cliff(32, 1, true));
@@ -262,6 +302,28 @@ function take(frame: Frame, show: string[]): Picture {
   return { left, top, ratio, width, height, data };
 }
 
+/** While `shoot` runs, the shader of a part ends with more `code`. */
+function shaded<T>(name: string, code: string, alphaToCoverage: boolean, shoot: () => T): T {
+  const mesh = cast.get(name) as Mesh<BufferGeometry, ShaderMaterial>;
+  const { material } = mesh;
+  const { uniforms, vertexShader, fragmentShader } = material;
+  const other = new ShaderMaterial({ uniforms, vertexShader, fragmentShader: `${fragmentShader.slice(0, fragmentShader.lastIndexOf('}'))}${code}\n}`, alphaToCoverage });
+  mesh.material = other;
+  try {
+    return shoot();
+  } finally {
+    mesh.material = material;
+    other.dispose();
+  }
+}
+
+/** Cuts a part made of blocks out of the land called `behind`, which hides what is behind it and leaves no colour of its own. */
+function carve(name: string, behind: string, frame: Frame): Picture {
+  // The alpha of a leaf counts twice, as the samples it covers and as the value they get. Half of it in each, or its edges turn white.
+  const leaf = 'float part = sqrt(clamp(gl_FragColor.a, 0., 1.)); gl_FragColor = vec4(gl_FragColor.rgb * part, part);';
+  return shaded(behind, 'gl_FragColor = vec4(0.);', false, () => shaded(name, leaf, true, () => take(frame, ['island', behind, name])));
+}
+
 /** What a puppet is cut into, from the back to the front. A part `over` the others stands out in front of them and is cut where it leaves them. */
 export interface Part {
   name: string;
@@ -348,7 +410,7 @@ function fit(from: [number, number][], to: [number, number][]): Matrix {
 }
 
 export const tools = {
-  Color, Vector3, Quaternion, MathUtils, TURN, DEGREE, DISTANCE, GEODE, dune, sea, cast, scene, lamps, y, x, spot, lamp, take, puppet, arrange,
+  Color, Vector3, Quaternion, MathUtils, TURN, DEGREE, DISTANCE, GEODE, dune, sea, cast, scene, lamps, y, x, spot, lamp, take, carve, puppet, arrange,
   get turtle() { return turtle; },
   get whale() { return whale; },
   get crab() { return crab; },

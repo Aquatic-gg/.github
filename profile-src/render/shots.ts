@@ -3,7 +3,7 @@ import { BODIES, skinAt } from 'site/mobs';
 import type { SkinName } from 'site/tiles';
 import { ready as built, tools, type Frame, type Matrix, type Part, type Picture, type Place } from './scene';
 
-const { sea, cast, spot, lamp, take, puppet, arrange, dune, x, y, TURN, DISTANCE, GEODE } = tools;
+const { sea, cast, spot, lamp, take, carve, puppet, arrange, dune, x, y, TURN, DISTANCE, GEODE } = tools;
 const { degToRad } = MathUtils;
 const { sin, cos } = Math;
 
@@ -24,7 +24,7 @@ interface View {
   shore: {
     eye: number; bottom: number; line: number; ratio: number;
     sun: [number, number]; air: number;
-    island: { column: number; scale: number; z: number; rise: number };
+    island: { column: number; scale: number; z: number; rise: number; turn: number };
     ledges: { left: Triple; right: Triple; scale: number };
     shimmer: [number, number]; rays: number;
     /** On a tall page the camera would see the reefs from high above, so they get a picture with a camera of their own. */
@@ -42,7 +42,7 @@ const DESKTOP: View = {
   place: { width: 840, block: 40, rows: { surface: 300, reef: 780, plugins: 950, waves: 1310, people: 1750, open: 2290, floor: 2990 } },
   shore: {
     eye: 470, bottom: 1500, line: 285, ratio: 1.5, sun: [450, 165], air: 230,
-    island: { column: 712, scale: 1.55, z: -16, rise: 1.9 },
+    island: { column: 716, scale: 1.33, z: -16, rise: 1.9, turn: 26 },
     ledges: { left: [-30, 1080, -13], right: [880, 1090, -12], scale: 1 },
     shimmer: [262, 420], rays: 700,
   },
@@ -58,7 +58,7 @@ const MOBILE: View = {
   place: { width: 320, block: 24, rows: { surface: 205, reef: 800, plugins: 1000, waves: 1640, people: 2050, open: 2950, floor: 3495 } },
   shore: {
     eye: 316, bottom: 660, line: 196, ratio: 2, sun: [66, 166], air: 140,
-    island: { column: 272, scale: 1.12, z: -16, rise: 1.9 },
+    island: { column: 270, scale: 0.92, z: -16, rise: 1.95, turn: 20 },
     ledges: { left: [-14, 1240, -9], right: [330, 1230, -8], scale: 1.4 },
     shimmer: [180, 276], rays: 560,
     reef: { eye: 950, top: 480, bottom: 1760 },
@@ -114,7 +114,9 @@ function shore(view: View): Frame {
   const slope = (pixels: number) => pixels / place.block / DISTANCE;
   Object.assign(sun.value, { x: slope(across - place.width / 2), y: slope(eye - up) });
   Object.assign(sky.value, { x: slope(eye - line), y: slope(air) });
-  put('island', [island.column, 0, island.z], eye, island.scale).position.y = y(place.rows.surface) + island.rise;
+  const land = put('island', [island.column, 0, island.z], eye, island.scale);
+  land.position.y = y(place.rows.surface) + island.rise;
+  land.rotation.y = degToRad(island.turn);
   const reef = view.shore.reef?.eye ?? eye;
   put('ledgeLeft', ledges.left, reef, ledges.scale);
   put('ledgeRight', ledges.right, reef, ledges.scale);
@@ -245,15 +247,11 @@ const names = (view: View): Record<string, () => Shot> => {
       return { pieces: Object.fromEntries([17, 31].map((time, i) => { rays.value = time; return [i, take(frame, ['raysNear', 'raysFar'])]; })), quality: 60, kind: 'light' };
     },
 
-    /** The palms grow out of the picture. They are brought close to the camera, out of the haze, without changing their place on the page. */
+    /** The palms grow out of the picture and sway on their own. The land in front of them cuts them off, so that they stand in it and not on it. */
     palms() {
-      const { eye, line } = view.shore;
-      const frame: Frame = { ...shore(view), bottom: line, cut: true, ratio: 1.5 };
-      const island = cast.get('island')!;
-      const near = 0.5;
-      island.scale.multiplyScalar(near);
-      island.position.set(island.position.x * near, y(eye) + (island.position.y - y(eye)) * near, DISTANCE + (island.position.z - DISTANCE) * near);
-      return { pieces: { tall: take(frame, ['island', 'palmTall']), low: take(frame, ['island', 'palmLow']) }, quality: 74, kind: 'cut' };
+      // A little wider than the page, or the crown at its edge would show where it was cut when it sways.
+      const frame: Frame = { ...shore(view), right: view.place.width + 16, bottom: view.shore.line, cut: true };
+      return { pieces: { tall: carve('palmTall', 'rock', frame), low: carve('palmLow', 'rock', frame) }, quality: 82, kind: 'cut' };
     },
 
     turtle() {
